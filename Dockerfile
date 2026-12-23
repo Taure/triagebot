@@ -5,7 +5,7 @@
 # ERTS, so no Erlang install is needed at runtime.
 
 # --- build stage ---------------------------------------------------
-FROM erlang:28 AS builder
+FROM erlang:29.2.1 AS builder
 
 WORKDIR /app
 
