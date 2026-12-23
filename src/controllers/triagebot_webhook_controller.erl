@@ -24,9 +24,9 @@ form to let Nova render with its own Req.
 
 github_event(Req) ->
     {ok, Body, Req1} = cowboy_req:read_body(Req),
-    Sig = cowboy_req:header(~"x-hub-signature-256", Req1, ~""),
-    EventType = cowboy_req:header(~"x-github-event", Req1, ~""),
-    Delivery = cowboy_req:header(~"x-github-delivery", Req1, ~""),
+    Sig = header(~"x-hub-signature-256", Req1),
+    EventType = header(~"x-github-event", Req1),
+    Delivery = header(~"x-github-delivery", Req1),
     Secret = triagebot_config:webhook_secret(),
     Valid =
         try
@@ -64,6 +64,12 @@ github_event(Req) ->
 
 %% First 8 hex chars of SHA-256(Bin). Lets us compare two binaries for
 %% equality without leaking the underlying bytes.
+header(Name, Req) ->
+    case cowboy_req:header(Name, Req) of
+        undefined -> ~"";
+        Value -> Value
+    end.
+
 fingerprint(B) when is_binary(B) ->
     H = crypto:hash(sha256, B),
     binary:part(hex(H), 0, 8).
