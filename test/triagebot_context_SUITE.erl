@@ -72,6 +72,8 @@ ticket_surfaces_raw_signals(_Config) ->
         body => ~"Steps to reproduce ...",
         author => ~"octocat",
         labels => [~"bug"],
+        created_at => 0,
+        source => github,
         raw => #{
             ~"author_association" => ~"FIRST_TIME_CONTRIBUTOR",
             ~"comments" => 3,
@@ -89,13 +91,15 @@ ticket_surfaces_raw_signals(_Config) ->
     ?assert(contains(Out, ~"@maintainer")).
 
 ticket_handles_missing_raw(_Config) ->
-    Ticket = #{
+    Ticket = triagebot_test_typing:ill_typed(#{
         id => ~"7",
         title => ~"Question",
         body => ~"How do I ...",
         author => ~"someone",
-        labels => []
-    },
+        labels => [],
+        created_at => 0,
+        source => github
+    }),
     Out = triagebot_context:format_ticket(Ticket),
     ?assert(contains(Out, ~"#7")),
     ?assert(contains(Out, ~"association unknown")),
@@ -116,7 +120,10 @@ build_input_combines_context_and_issue(_Config) ->
             title => ~"Leak",
             body => ~"secret in logs",
             author => ~"reporter",
-            labels => []
+            labels => [],
+            created_at => 0,
+            source => github,
+            raw => #{}
         },
         Out = triagebot_context:build_input(Ticket),
         ?assert(contains(Out, ~"Repository triage context")),

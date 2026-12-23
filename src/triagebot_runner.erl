@@ -30,7 +30,7 @@ and protects against the bot looping on its own label updates.
 -define(TRIAGED_LABEL, ~"triaged").
 -define(CLAUDE_TRY_LABEL, ~"claude-try").
 
--spec dispatch(atom(), gakudan_tickets:ticket()) -> ok.
+-spec dispatch(atom() | {issue, atom()}, gakudan_tickets:ticket()) -> ok.
 dispatch(Event, Ticket) when Event =:= issue_opened; Event =:= issue_labeled ->
     case lists:member(?TRIAGED_LABEL, maps:get(labels, Ticket, [])) of
         true ->
