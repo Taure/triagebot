@@ -26,7 +26,7 @@
   0},
  {<<"gakudan_tickets_github">>,
   {git,"https://github.com/Taure/gakudan_tickets_github.git",
-       {ref,"d17c09246b612328121946197ced9df3caf3a31a"}},
+       {ref,"631e306999e1df3edf2535707529946cc35a19d2"}},
   0},
  {<<"jhn_stdlib">>,{pkg,<<"jhn_stdlib">>,<<"5.11.2">>},1},
  {<<"nova">>,
